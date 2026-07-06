@@ -1,0 +1,1642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Google AI — Tools Comparison</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&family=Fira+Code:wght@400;500&display=swap');
+
+  :root {
+    /* Fonts */
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --font-heading: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --font-mono: 'Fira Code', "SFMono-Regular", Consolas, Menlo, monospace;
+
+    /* Light Theme (Clean warm editorial/modern hybrid) */
+    --bg: #fdfdfc;
+    --card-bg: #ffffff;
+    --ink: #1c1917;
+    --sub: #78716c;
+    --line: #e7e5e4;
+    --header-bg: #f5f4f0;
+    
+    /* Google Colors */
+    --browser: #1a73e8;
+    --browser-bg: #e8f0fe;
+    --browser-bg-soft: #f4f8ff;
+    
+    --antigravity: #1e8e3e;
+    --antigravity-bg: #e6f4ea;
+    --antigravity-bg-soft: #f1f8f3;
+    
+    --ide: #d93025;
+    --ide-bg: #fce8e6;
+    --ide-bg-soft: #fef5f4;
+
+    --yes: #1e8e3e;
+    --yes-bg: #e6f4ea;
+    --no: #d93025;
+    --no-bg: #fce8e6;
+    --neutral-badge: #78716c;
+    --neutral-badge-bg: #f5f5f4;
+    
+    --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.04), 0 2px 4px -2px rgba(0, 0, 0, 0.04);
+    --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.06), 0 4px 6px -4px rgba(0, 0, 0, 0.06);
+    --card-border: var(--line);
+    --hover-bg: #f5f4f0;
+    --code-inline-bg: #f1f0ec;
+    --radius-lg: 16px;
+    --radius-md: 12px;
+    --radius-sm: 8px;
+    
+    --focus-ring: #1a73e8;
+  }
+
+  [data-theme="dark"] {
+    /* Dark Theme (Sleek tech charcoal/slate) */
+    --bg: #090d16;
+    --card-bg: #111827;
+    --ink: #f8fafc;
+    --sub: #94a3b8;
+    --line: #1f2937;
+    --header-bg: #0f172a;
+    
+    --browser: #8ab4f8;
+    --browser-bg: rgba(138, 180, 248, 0.15);
+    --browser-bg-soft: rgba(138, 180, 248, 0.05);
+    
+    --antigravity: #81c995;
+    --antigravity-bg: rgba(129, 201, 149, 0.15);
+    --antigravity-bg-soft: rgba(129, 201, 149, 0.05);
+    
+    --ide: #f28b82;
+    --ide-bg: rgba(242, 139, 130, 0.15);
+    --ide-bg-soft: rgba(242, 139, 130, 0.05);
+
+    --yes: #81c995;
+    --yes-bg: rgba(129, 201, 149, 0.15);
+    --no: #f28b82;
+    --no-bg: rgba(242, 139, 130, 0.15);
+    --neutral-badge: #94a3b8;
+    --neutral-badge-bg: #1f2937;
+    
+    --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -2px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.4), 0 4px 6px -4px rgba(0, 0, 0, 0.4);
+    --card-border: #1f2937;
+    --hover-bg: #1e293b;
+    --code-inline-bg: #1f2937;
+    
+    --focus-ring: #8ab4f8;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    line-height: 1.5;
+    padding: 24px 24px 48px;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+  .wrap { max-width: 960px; margin: 0 auto; }
+  
+  /* Keyboard Accessibility Focus */
+  *:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+  .card:focus-visible { border-radius: var(--radius-md); }
+
+  /* Header Section */
+  .app-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 24px;
+    margin-bottom: 32px;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 24px;
+  }
+  .header-content { flex-grow: 1; }
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    color: var(--sub);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+    display: block;
+  }
+  h1 {
+    font-family: var(--font-heading);
+    font-size: clamp(28px, 4vw, 36px);
+    margin: 0 0 12px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+  .intro {
+    font-size: 14.5px;
+    color: var(--sub);
+    max-width: 72ch;
+    margin: 0;
+  }
+  .header-actions { flex-shrink: 0; }
+
+  /* Theme Toggle Button */
+  .theme-toggle-btn {
+    background: var(--card-bg);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: var(--ink);
+    box-shadow: var(--shadow);
+    transition: all 0.2s ease;
+  }
+  .theme-toggle-btn:hover {
+    background: var(--hover-bg);
+    transform: translateY(-2px);
+  }
+  .theme-toggle-btn svg {
+    width: 20px;
+    height: 20px;
+    transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  html:not([data-theme="dark"]) .moon-icon { display: none; }
+  html[data-theme="dark"] .sun-icon { display: none; }
+
+  /* Wizard Section */
+  .wizard-panel {
+    background: var(--card-bg);
+    border: 1px solid var(--browser);
+    border-radius: var(--radius-lg);
+    padding: 20px;
+    margin-bottom: 24px;
+    box-shadow: 0 10px 25px -5px rgba(26, 115, 232, 0.15);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    animation: fadeIn 0.3s ease;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .wizard-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .wizard-title {
+    font-family: var(--font-heading);
+    font-size: 18px;
+    font-weight: 700;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--browser);
+  }
+  .wizard-step {
+    display: none;
+    animation: fadeIn 0.3s ease;
+  }
+  .wizard-step.active { display: block; }
+  .wizard-question {
+    font-size: 15px;
+    font-weight: 600;
+    margin: 0 0 16px;
+  }
+  .wizard-options {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .wizard-btn {
+    background: var(--hover-bg);
+    border: 1px solid var(--line);
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-family: var(--font-sans);
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--ink);
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .wizard-btn:hover {
+    background: var(--card-bg);
+    border-color: var(--ink);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow);
+  }
+  .wizard-btn.primary {
+    background: var(--browser);
+    color: #fff;
+    border-color: var(--browser);
+  }
+  .wizard-btn.primary:hover {
+    background: #1765cc;
+  }
+  .btn-close {
+    background: none;
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+    color: var(--sub);
+    padding: 4px;
+    border-radius: 4px;
+  }
+  .btn-close:hover { background: var(--hover-bg); color: var(--ink); }
+  
+  .wizard-toggle-wrapper {
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    margin-bottom: 12px;
+  }
+
+  /* Cards Section */
+  .cards-label {
+    font-family: var(--font-heading);
+    font-size: 12px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--sub);
+    font-weight: 700;
+    margin: 0;
+  }
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+    margin-bottom: 12px;
+  }
+  .card {
+    background: var(--card-bg);
+    border: 1.5px solid var(--card-border);
+    border-radius: var(--radius-md);
+    padding: 20px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 170px;
+    box-shadow: var(--shadow);
+    transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+  }
+  .card:active { transform: translateY(-1px); }
+
+  .card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+  .card-icon {
+    font-size: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    transition: all 0.2s ease;
+  }
+  .card-badge-num {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 6px;
+    letter-spacing: 0.05em;
+  }
+  .card h3 {
+    margin: 0 0 8px;
+    font-family: var(--font-heading);
+    font-size: 20px;
+    font-weight: 700;
+  }
+  .card-desc {
+    margin: 0 0 16px;
+    font-size: 13px;
+    color: var(--sub);
+    line-height: 1.4;
+    flex-grow: 1;
+  }
+  .card-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .best-for {
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 4px 8px;
+    border-radius: 6px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex-grow: 1;
+  }
+  .check {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 700;
+    border: 2px solid transparent;
+    transition: all 0.2s ease;
+    flex-shrink: 0;
+  }
+
+  /* Browser Card */
+  .card.browser {
+    --card-accent: var(--browser);
+    --card-accent-bg: var(--browser-bg);
+    --card-accent-soft: var(--browser-bg-soft);
+  }
+  .card.browser:hover, .card.browser:focus-visible {
+    border-color: var(--browser);
+    box-shadow: 0 10px 20px -10px rgba(26, 115, 232, 0.15), var(--shadow-md);
+  }
+  .card.browser.off { opacity: 0.45; }
+  .card.browser.off:hover { opacity: 0.7; }
+  .card.browser .card-icon { background: var(--browser-bg); color: var(--browser); }
+  .card.browser .card-badge-num { background: var(--browser-bg); color: var(--browser); }
+  .card.browser .best-for { background: var(--browser-bg-soft); color: var(--browser); }
+  .card.browser .check { background: var(--browser); }
+
+  /* Antigravity Card */
+  .card.antigravity {
+    --card-accent: var(--antigravity);
+    --card-accent-bg: var(--antigravity-bg);
+    --card-accent-soft: var(--antigravity-bg-soft);
+  }
+  .card.antigravity:hover, .card.antigravity:focus-visible {
+    border-color: var(--antigravity);
+    box-shadow: 0 10px 20px -10px rgba(30, 142, 62, 0.15), var(--shadow-md);
+  }
+  .card.antigravity.off { opacity: 0.45; }
+  .card.antigravity.off:hover { opacity: 0.7; }
+  .card.antigravity .card-icon { background: var(--antigravity-bg); color: var(--antigravity); }
+  .card.antigravity .card-badge-num { background: var(--antigravity-bg); color: var(--antigravity); }
+  .card.antigravity .best-for { background: var(--antigravity-bg-soft); color: var(--antigravity); }
+  .card.antigravity .check { background: var(--antigravity); }
+
+  /* IDE Card */
+  .card.ide {
+    --card-accent: var(--ide);
+    --card-accent-bg: var(--ide-bg);
+    --card-accent-soft: var(--ide-bg-soft);
+  }
+  .card.ide:hover, .card.ide:focus-visible {
+    border-color: var(--ide);
+    box-shadow: 0 10px 20px -10px rgba(217, 48, 37, 0.15), var(--shadow-md);
+  }
+  .card.ide.off { opacity: 0.45; }
+  .card.ide.off:hover { opacity: 0.7; }
+  .card.ide .card-icon { background: var(--ide-bg); color: var(--ide); }
+  .card.ide .card-badge-num { background: var(--ide-bg); color: var(--ide); }
+  .card.ide .best-for { background: var(--ide-bg-soft); color: var(--ide); }
+  .card.ide .check { background: var(--ide); }
+
+  .card.off .check { background: transparent; border-color: var(--line); color: transparent; }
+
+  .hint {
+    font-size: 11.5px;
+    font-style: italic;
+    color: var(--sub);
+    margin: 8px 0 28px;
+  }
+
+  /* Table Controls & Search */
+  .table-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+  }
+  .table-controls .note { font-size: 12px; color: var(--sub); }
+  
+  .search-container {
+    position: relative;
+    flex-grow: 1;
+    max-width: 320px;
+    min-width: 220px;
+  }
+  .search-input {
+    width: 100%;
+    padding: 8px 36px 8px 36px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background-color: var(--card-bg);
+    color: var(--ink);
+    font-size: 13px;
+    transition: all 0.2s ease;
+  }
+  .search-input:focus {
+    outline: none;
+    border-color: var(--ink);
+    box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.03);
+  }
+  [data-theme="dark"] .search-input:focus {
+    border-color: var(--sub);
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.03);
+  }
+  .search-icon {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 13px;
+    color: var(--sub);
+    pointer-events: none;
+  }
+  .search-clear {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+    color: var(--sub);
+    padding: 4px;
+    display: none;
+    align-items: center;
+    justify-content: center;
+  }
+  .search-clear:hover { color: var(--ink); }
+
+  .expand-all {
+    font-family: var(--font-heading);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink);
+    background: var(--card-bg);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 8px 16px;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    transition: all 0.2s ease;
+  }
+  .expand-all:hover { background: var(--hover-bg); }
+
+  /* Table */
+  .table-scroll {
+    background: var(--card-bg);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+    margin-bottom: 32px;
+  }
+
+  /* Section Tabs */
+  .group-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 12px;
+    background: var(--hover-bg);
+    border-bottom: 1px solid var(--line);
+  }
+  .group-tab {
+    font-family: var(--font-heading);
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--sub);
+    background: var(--card-bg);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 6px 12px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.2s ease;
+    box-shadow: var(--shadow);
+  }
+  .group-tab:hover { border-color: var(--sub); }
+  .group-tab.active {
+    background: var(--ink);
+    color: var(--card-bg);
+    border-color: var(--ink);
+  }
+  .group-tab .tab-count {
+    font-weight: 500;
+    opacity: .7;
+    margin-left: 5px;
+    background: var(--line);
+    color: var(--ink);
+    padding: 1px 6px;
+    border-radius: 10px;
+    font-size: 10px;
+  }
+  .group-tab.active .tab-count {
+    background: rgba(255, 255, 255, 0.2);
+    color: var(--card-bg);
+  }
+
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  thead th {
+    text-align: left;
+    padding: 12px 16px;
+    position: sticky;
+    top: 0;
+    background: var(--card-bg);
+    font-family: var(--font-heading);
+    font-size: 14.5px;
+    font-weight: 700;
+    z-index: 2;
+    border-bottom: 2px solid var(--line);
+  }
+  thead th.cap {
+    color: var(--sub);
+    font-family: var(--font-sans);
+    font-size: 11px;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+  }
+  thead th.browser { color: var(--browser); }
+  thead th.antigravity { color: var(--antigravity); }
+  thead th.ide { color: var(--ide); }
+
+  tbody td, tbody th {
+    padding: 14px 16px;
+    vertical-align: top;
+    border-top: 1px solid var(--line);
+    transition: background-color 0.2s ease;
+  }
+  tbody td { position: relative; }
+  tbody th {
+    text-align: left;
+    font-weight: 600;
+    color: var(--ink);
+    width: 25%;
+    min-width: 120px;
+  }
+  tbody tr:nth-child(even) { background: rgba(0, 0, 0, 0.01); }
+  [data-theme="dark"] tbody tr:nth-child(even) { background: rgba(255, 255, 255, 0.01); }
+
+  /* Row toggling states */
+  tbody tr[data-group] { display: none; }
+  tbody tr[data-group].row-open { display: table-row; }
+  @media (max-width:680px){
+    tbody tr[data-group].row-open { display: block; }
+  }
+
+  tr.expandable { cursor: pointer; }
+  tr.expandable th { position: relative; }
+  tr.expandable th::before {
+    content: "";
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: transparent;
+    transition: background 0.15s ease;
+  }
+  tr.expandable:hover th::before { background: var(--line); }
+  tr.expanded th::before { background: var(--ink); }
+
+  .chev {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 14px;
+    height: 14px;
+    margin-right: 8px;
+    color: var(--sub);
+    transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), color 0.2s ease;
+    font-size: 11px;
+    line-height: 1;
+    font-style: normal;
+  }
+  tr.expanded .chev { transform: rotate(90deg); color: var(--ink); }
+
+  /* Pill Badges for Capability cells */
+  .val {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: var(--radius-sm);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.2;
+    transition: all 0.2s ease;
+  }
+  
+  .val:has(.mark.yes) { background: var(--yes-bg); color: var(--yes); }
+  .val:has(.mark.no) { background: var(--no-bg); color: var(--no); }
+  .val:has(.mark.dot) { background: var(--neutral-badge-bg); color: var(--neutral-badge); }
+  
+  /* Fallback */
+  .val.yes-val { background: var(--yes-bg); color: var(--yes); }
+  .val.no-val { background: var(--no-bg); color: var(--no); }
+  .val.neutral-val { background: var(--neutral-badge-bg); color: var(--neutral-badge); }
+  .val.plain-val { background: var(--neutral-badge-bg); color: var(--ink); }
+
+  .mark { font-weight: 800; font-size: 12px; }
+  .strong { font-weight: 700; }
+  .val-text { display: inline; }
+
+  /* Unique Feature Highlights */
+  .unique-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-left: 8px;
+    animation: pulseGlow 3s infinite ease-in-out;
+  }
+  .unique-badge.browser { background: var(--browser-bg); color: var(--browser); }
+  .unique-badge.antigravity { background: var(--antigravity-bg); color: var(--antigravity); }
+  .unique-badge.ide { background: var(--ide-bg); color: var(--ide); }
+  
+  @keyframes pulseGlow {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.6; }
+  }
+
+  /* Sub-details show smoothly inline when row is expanded */
+  .detail {
+    display: block;
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition: max-height 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.25s ease, margin-top 0.3s ease;
+    font-size: 12px;
+    color: var(--sub);
+    line-height: 1.4;
+    margin-top: 0;
+  }
+  
+  tr.expanded .detail,
+  body.pin-details .detail {
+    max-height: 120px;
+    opacity: 1;
+    margin-top: 8px;
+  }
+
+  code.inline {
+    font-family: var(--font-mono);
+    background: var(--code-inline-bg);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 11.5px;
+    color: var(--ink);
+  }
+
+  td.dim, th.dim {
+    opacity: 0.25;
+    filter: grayscale(60%);
+    pointer-events: none;
+  }
+
+  .col-browser { background: rgba(26, 115, 232, 0.01); }
+  .col-antigravity { background: rgba(30, 142, 62, 0.01); }
+  .col-ide { background: rgba(217, 48, 37, 0.01); }
+
+  footer {
+    margin-top: 48px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+    font-size: 12px;
+    color: var(--sub);
+    text-align: center;
+    line-height: 1.6;
+  }
+  footer p { margin: 4px 0; }
+
+  /* Mobile Stacked Card View */
+  @media (max-width:680px){
+    .wrap { padding: 8px; }
+    thead { display: none; }
+    table, tbody, tr, td, th { display: block; width: 100%; }
+    .table-scroll { border: none; background: transparent; box-shadow: none; }
+    
+    .group-tabs {
+      background: var(--card-bg);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      margin-bottom: 16px;
+      padding: 8px;
+    }
+    
+    tbody tr[data-group] {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-md);
+      margin-bottom: 12px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+      transition: all 0.2s ease;
+    }
+    tbody tr[data-group].row-open { border-top: none; }
+    
+    tbody th {
+      padding: 0 0 10px 0;
+      width: auto;
+      font-size: 15px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    tbody td {
+      padding: 6px 0;
+      border-top: none;
+    }
+    tbody td::before {
+      content: attr(data-label);
+      display: inline-block;
+      font-family: var(--font-heading);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      color: var(--sub);
+      margin-bottom: 2px;
+      width: 90px;
+    }
+    .col-browser, .col-antigravity, .col-ide { background: transparent !important; }
+  }
+
+  /* Mobile Layout - Horizontally scrollable table with sticky first column */
+  @media (max-width: 768px) {
+    .table-scroll {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    table {
+      min-width: 650px;
+    }
+    thead th:first-child, tbody th {
+      position: sticky;
+      left: 0;
+      background: var(--card-bg);
+      z-index: 10;
+      border-right: 1px solid var(--line);
+      box-shadow: 2px 0 5px rgba(0,0,0,0.05);
+    }
+    thead th:first-child {
+      z-index: 11;
+    }
+  }
+
+  /* Print Styles for 'Export to PDF' */
+  @media print {
+    body { background: white; color: black; padding: 0; }
+    .header-actions, .wizard-panel, .group-tabs, .table-header button.expand-all { display: none !important; }
+    .expandable .detail { display: block !important; opacity: 1 !important; max-height: none !important; }
+    .expandable th .chev { transform: rotate(90deg) !important; }
+    table { width: 100%; page-break-inside: auto; }
+    tr { page-break-inside: avoid; page-break-after: auto; }
+    .table-scroll { border: none; box-shadow: none; overflow: visible; }
+    .app-header { border-bottom: 2px solid #ccc; padding-bottom: 12px; margin-bottom: 12px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- App Header -->
+  <header class="app-header">
+    <div class="header-content">
+      <span class="eyebrow">Google AI Assistant · Tools</span>
+      <h1>Three Tools, Three Jobs</h1>
+      <p class="intro">
+        Google provides three distinct environments for working with its AI agents. Each tool offers a different level of autonomy, interface depth, and integration with your local machine.
+      </p>
+    </div>
+    <div class="header-actions" style="display: flex; gap: 12px;">
+      <!-- Print Button -->
+      <button id="print-btn" class="theme-toggle-btn" aria-label="Print to PDF" onclick="window.print()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 18px; height: 18px;">
+          <polyline points="6 9 6 2 18 2 18 9"></polyline>
+          <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+          <rect x="6" y="14" width="12" height="8"></rect>
+        </svg>
+      </button>
+
+      <!-- Theme Toggle -->
+      <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle dark mode">
+        <!-- Sun Icon -->
+        <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+        </svg>
+        <!-- Moon Icon -->
+        <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Interactive Wizard -->
+  <div class="wizard-panel" id="wizardPanel" style="display: none;">
+    <div class="wizard-header">
+      <h2 class="wizard-title">✨ Find Your Mode</h2>
+      <button class="btn-close" id="closeWizard" aria-label="Close wizard">✕</button>
+    </div>
+    
+    <div class="wizard-step active" id="wizardStep1">
+      <p class="wizard-question">1. Do you need the AI agent to read/edit local files or run terminal commands?</p>
+      <div class="wizard-options">
+        <button class="wizard-btn" onclick="handleWizard(1, 'no')">No, just chat and reasoning</button>
+        <button class="wizard-btn primary" onclick="handleWizard(1, 'yes')">Yes, files & terminal</button>
+      </div>
+    </div>
+    
+    <div class="wizard-step" id="wizardStep2">
+      <p class="wizard-question">2. Do you prefer to work entirely in the terminal with high autonomy, or inside a rich graphical editor?</p>
+      <div class="wizard-options">
+        <button class="wizard-btn" onclick="handleWizard(2, 'auto')">Terminal (Highly Autonomous)</button>
+        <button class="wizard-btn primary" onclick="handleWizard(2, 'interactive')">Graphical Editor (Interactive Session)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive Selection Cards -->
+  <div class="wizard-toggle-wrapper">
+    <p class="cards-label">In a hurry? Pick by what you're doing</p>
+    <button class="wizard-btn" id="openWizardBtn" style="padding: 4px 10px; font-size: 11.5px; margin: 0;">✨ Help me choose</button>
+  </div>
+  
+  <div class="cards" id="cards">
+    <div class="card browser" data-mode="browser" tabindex="0" role="button" aria-pressed="true">
+      <div class="card-top">
+        <div class="card-icon">🌐</div>
+        <span class="card-badge-num">01</span>
+      </div>
+      <h3>Browser</h3>
+      <p class="card-desc">Web-based chat interface for conversational AI and reasoning. No local file access.</p>
+      <div class="card-bottom">
+        <span class="best-for">Best for: quick questions and drafting</span>
+        <div class="check">✓</div>
+      </div>
+    </div>
+    <div class="card antigravity" data-mode="antigravity" tabindex="0" role="button" aria-pressed="true">
+      <div class="card-top">
+        <div class="card-icon">⚡</div>
+        <span class="card-badge-num">02</span>
+      </div>
+      <h3>Antigravity</h3>
+      <p class="card-desc">Command-line agent running locally on your machine. Executes terminal commands directly.</p>
+      <div class="card-bottom">
+        <span class="best-for">Best for: autonomous background work</span>
+        <div class="check">✓</div>
+      </div>
+    </div>
+    <div class="card ide" data-mode="ide" tabindex="0" role="button" aria-pressed="true">
+      <div class="card-top">
+        <div class="card-icon">💻</div>
+        <span class="card-badge-num">03</span>
+      </div>
+      <h3>Antigravity IDE</h3>
+      <p class="card-desc">A rich visual Integrated Development Environment built specifically for AI collaboration.</p>
+      <div class="card-bottom">
+        <span class="best-for">Best for: interactive software development</span>
+        <div class="check">✓</div>
+      </div>
+    </div>
+  </div>
+  <p class="hint">Tap a tool to focus on it, or select more than one to compare side by side.</p>
+
+  <!-- Controls Panel -->
+  <div class="table-controls">
+    <div class="search-container">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="searchInput" class="search-input" placeholder="Search capabilities..." autocomplete="off">
+      <button id="searchClear" class="search-clear" aria-label="Clear search">✕</button>
+    </div>
+    <button class="expand-all" id="expandAllBtn" type="button">Expand everything</button>
+  </div>
+
+  <!-- Comparison Table -->
+  <div class="table-scroll">
+    <div class="group-tabs" id="groupTabs" role="tablist">
+      <button class="group-tab active" data-group="touch" type="button" role="tab" aria-selected="true">What it can touch<span class="tab-count">4</span></button>
+      <button class="group-tab" data-group="time" type="button" role="tab" aria-selected="false">How it works over time<span class="tab-count">6</span></button>
+      <button class="group-tab" data-group="features" type="button" role="tab" aria-selected="false">Features &amp; Customization<span class="tab-count">6</span></button>
+      <button class="group-tab" data-group="sticks" type="button" role="tab" aria-selected="false">What sticks around<span class="tab-count">3</span></button>
+      <button class="group-tab" data-group="sharing" type="button" role="tab" aria-selected="false">Sharing &amp; Collaboration<span class="tab-count">1</span></button>
+      <button class="group-tab" data-group="bottom" type="button" role="tab" aria-selected="false">Bottom line<span class="tab-count">2</span></button>
+    </div>
+    <table id="compare-table">
+      <thead>
+        <tr>
+          <th class="cap">Capability</th>
+          <th class="browser" data-col="browser">Browser</th>
+          <th class="antigravity" data-col="antigravity">Antigravity</th>
+          <th class="ide" data-col="ide">IDE</th>
+        </tr>
+      </thead>
+      <tbody>
+               <tr class="expandable" data-group="touch" tabindex="0" role="button" aria-expanded="false">
+          <th><span class="chev">▸</span>Read files on your machine</th>
+          <td class="col-browser" data-col="browser" data-label="Browser">
+            <span class="val no-val"><span class="mark no">×</span><span class="val-text"> No</span></span>
+            <span class="detail">Isolated in the cloud. Cannot see your local files unless you manually upload them.</span>
+          </td>
+          <td class="col-antigravity" data-col="antigravity" data-label="Antigravity">
+            <span class="val yes-val"><span class="mark yes">✓</span><span class="val-text"> Yes</span></span>
+            <span class="detail">Has direct access to your local filesystem. Can read and analyze files automatically.</span>
+          </td>
+          <td class="col-ide" data-col="ide" data-label="IDE">
+            <span class="val yes-val"><span class="mark yes">✓</span><span class="val-text"> Yes</span></span>
+            <span class="detail">Deep context. The IDE reads your entire project workspace dynamically.</span>
+          </td>
+        </tr>
+
+        <tr class="expandable" data-group="touch" tabindex="0" role="button" aria-expanded="false">
+          <th><span class="chev">▸</span>Data Sources &amp; Uploads</th>
+          <td class="col-browser" data-col="browser" data-label="Browser">
+            <span class="val yes-val"><span class="mark yes">✓</span><span class="val-text"> Cloud &amp; Uploads</span></span>
+            <span class="detail">Manually upload local files or attach cloud data from Drive, Photos, and Notebooks.</span>
+          </td>
+          <td class="col-antigravity" data-col="antigravity" data-label="Antigravity">
+            <span class="val yes-val"><span class="mark yes">✓</span><span class="val-text"> Direct Access</span></span>
+            <span class="detail">No uploading required; reads your local filesystem and databases directly.</span>
+          </td>
+          <td class="col-ide" data-col="ide" data-label="IDE">
+            <span class="val yes-val"><span class="mark yes">✓</span><span class="val-text"> Workspace Context</span></span>
+            <span class="detail">Deep, automatic indexing of your entire open workspace and local environment.</span>
+          </td>
+        </tr>
+
+        <tr class="expandable" data-group="touch" tabindex="0" role="button" aria-expanded="false">
+          <th><span class="chev">▸</span>Terminal access</th>
+          <td class="col-browser" data-col="browser" data-label="Browser">
+            <span class="val no-val"><span class="mark no">✕</span><span class="val-text"> None</span></span>
+            <span class="detail">No command-line access.</span>
+          </td>
+          <td class="col-antigravity" data-col="antigravity" data-label="Antigravity">
+            <span class="val yes-val"><span class="mark yes">✓</span><span class="val-text"> <span class="strong">Full Integrated</span></span></span>
+            <span class="unique-badge antigravity">★ Unique</span>
+            <span class="detail">A real terminal running commands directly in your project environment autonomously.</span>
+          </td>
+          <td class="col-ide" data-col="ide" data-label="IDE">
+            <span class="val yes-val"><span class="mark yes">✓</span><span class="val-text"> <span class="strong">Full Integrated</span></span></span>
+            <span class="detail">Provides an integrated terminal you can view and use alongside the agent.</span>
+          </td>
+        </tr>
+
+        <tr class="expandable" data-group="touch" tabindex="0" role="button" aria-expanded="false">
+          <th><span class="chev">▸</span>Runs where</th>
+          <td class="col-browser" data-col="browser" data-label="Browser">
+            <span class="val plain-val">Cloud only</span>
+            <span class="detail">Always runs on Google's servers.</span>
+          </td>
+          <td class="col-antigravity" data-col="antigravity" data-label="Antigravity">
+            <span class="val plain-val">Local / Remote CLI</span>
+            <span class="detail">Runs as a command-line interface directly on your machine or on a remote machine you SSH into.</span>
+          </td>
+          <td class="col-ide" data-col="ide" data-label="IDE">
+            <span class="val plain-val">Local / Remote GUI</span>
+            <span class="detail">Runs as a rich graphical application locally, or connecting to a remote host.</span>
+          </td>
+        </tr>
+
+        <!-- HOW IT WORKS OVER TIME -->
+        <tr class="expandable" data-group="time" tabindex="0" role="button" aria-expanded="false">
+          <th><span class="chev">▸</span>Execution model</th>
+          <td class="col-browser" data-col="browser" data-label="Browser">
+            <span class="val plain-val">Synchronous</span>
+            <span class="detail">You drive the conversation turn by turn.</span>
+          </td>
+          <td class="col-antigravity" data-col="antigravity" data-label="Antigravity">
+            <span class="val plain-val">Runs itself</span>
+            <span class="unique-badge antigravity">★ Unique</span>
+            <span class="detail">Once started, it operates highly autonomously in the background via the CLI.</span>
+          </td>
+          <td class="col-ide" data-col="ide" data-label="IDE">
+            <span class="val plain-val">Interactive</span>
+            <span class="detail">Session-based — you and the AI work back and forth within a rich visual session.</span>
+          </td>
+        </tr>
+
+        <tr class="expandable" data-group="time" tabindex="0" role="button" aria-expanded="false">
+          <th><span class="chev">▸</span>Visual Feedback</th>
+          <td class="col-browser" data-col="browser" data-label="Browser">
+            <span class="val plain-val">Web UI</span>
+            <span class="detail">Standard chat interface with markdown and code blocks.</span>
+          </td>
+          <td class="col-antigravity" data-col="antigravity" data-label="Antigravity">
+            <span class="val plain-val">Text/Terminal</span>
+            <span class="detail">Output is streamed directly to your terminal screen.</span>
+          </td>
+          <td class="col-ide" data-col="ide" data-label="IDE">
+            <span class="val plain-val">Rich IDE</span>
+            <span class="unique-badge ide">★ Unique</span>
+            <span class="detail">Provides live previews, inline diffs, syntax highlighting, and rich graphical interactions.</span>
+          </td>
+        </tr>
+
+        <tr class="expandable" data-group="time" tabindex="0" role="button" aria-expanded="false">
+          <th><span class="chev">▸</span>Scheduled Actions</th>
+          <td class="col-browser" data-col="browser" data-label="Browser">
+            <span class="val yes-val"><span class="mark yes">✓</span><span class="val-text"> Web Routines</span></span>
+            <span class="detail">Cloud-based scheduling for repeated prompts or actions.</span>
+          </td>
+          <td class="col-antigravity" data-col="antigravity" data-label="Antigravity">
+            <span class="val yes-val"><span class="mark yes">✓</span><span class="val-text"> Cron &amp; Tasks</span></span>
+            <span class="detail">True background scheduling; set cron jobs or one-shot timers that execute local tasks autonomously.</span>
+          </td>
+          <td class="col-ide" data-col="ide" data-label="IDE">
+            <span class="val yes-val"><span class="mark yes">✓</span><span class="val-text"> Automated Workflows</span></span>
+            <span class="detail">Trigger complex multi-step build or analysis pipelines on a schedule or event.</span>
+          </td>
+        </tr>
+
+        <tr class="expandable" data-group="time" tabindex="0" role="button" aria-expanded="false">
+          <th><span class="chev">▸</span>Canvas (Code &amp; Write)</th>
+          <td class="col-browser" data-col="browser" data-label="Browser">
+            <span class="val yes-val"><span class="mark yes">✓</span><span class="val-text"> Web Canvas</span></span>
+            <span class="detail">A side-by-side web editor for tweaking code, documents, or slides.</span>
+          </td>
+          <td class="col-antigravity" data-col="antigravity" data-label="Antigravity">
+            <span class="val yes-val"><span class="mark yes">✓</span><span class="val-text"> Terminal Editors</span></span>
+            <span class="detail">Edits your local files directly in place.</span>
+          </td>
+          <td class="col-ide" data-col="ide" data-label="IDE">
+            <span class="val yes-val"><span class="mark yes">✓</span><span class="val-text"> Ultimate Canvas</span></span>
+            <span class="unique-badge ide">★ Unique</span>
+            <span class="detail">The IDE itself is the canvas, providing a full code editor, visual previews, inline diffs, and live rendering.</span>
+          </td>
+        </tr>
+
+        <tr class="expandable" data-group="time" tabindex="0" role="button" aria-expanded="false">
+          <th><span class="chev">▸</span>Interruptibility (Stop)</th>
+          <td class="col-browser" data-col="browser" data-label="Browser">
+            <span class="val yes-val"><span class="mark yes">✓</span><span class="val-text"> Stop Button</span></span>
+            <span class="detail">Click the stop button to halt text generation mid-stream.</span>
+          </td>
+          <td class="col-antigravity" data-col="antigravity" data-label="Antigravity">
+            <span class="val yes-val"><span class="mark yes">✓</span><span class="val-text"> Ctrl+C</span></span>
+            <span class="detail">Press <code class="inline">Ctrl+C</code> in the terminal to gracefully interrupt the autonomous agent loop or a running tool.</span>
+          </td>
+          <td class="col-ide" data-col="ide" data-label="IDE">
+            <span class="val yes-val"><span class="mark yes">✓</span><span class="val-text"> Cancel Task</span></span>
+            <span class="detail">Click the stop button in the UI to cancel the currently executing agent task.</span>
+          </td>
+        </tr>
+
+        <tr class="expandable" data-group="time" tabindex="0" role="button" aria-expanded="false">
+          <th><span class="chev">▸</span>Context Clearing (New Chat)</th>
+          <td class="col-browser" data-col="browser" data-label="Browser">
+            <span class="val yes-val"><span class="mark yes">✓</span><span class="val-text"> New Chat Button</span></span>
+            <span class="detail">Click the pencil icon to clear the context window and start a fresh session.</span>
+          </td>
+          <td class="col-antigravity" data-col="antigravity" data-label="Antigravity">
+            <span class="val yes-val"><span class="mark yes">✓</span><span class="val-text"> New Session / Flag</span></span>
+            <span class="detail">Start a new terminal invocation or pass a <code class="inline">--new</code> flag to spawn a fresh conversation.</span>
+          </td>
+          <td class="col-ide" data-col="ide" data-label="IDE">
+            <span class="val yes-val"><span class="mark yes">✓</span><span class="val-text"> New Chat Tab</span></span>
+            <span class="detail">Open a fresh agent chat tab in the sidebar, keeping previous threads organized separately.</span>
+          </td>
+        </tr>
+
+        <!-- FEATURES & CUSTOMIZATION -->
+        <tr class="expandable" data-group="features" tabindex="0" role="button" aria-expanded="false">
+          <th><span class="chev">▸</span>Rich Media Generation</th>
+          <td class="col-browser" data-col="browser" data-label="Browser">
+            <span class="val yes-val"><span class="mark yes">✓</span><span class="val-text"> <span class="strong">Rich UI Native</span></span></span>
+            <span class="detail">Deeply integrated UI for viewing, generating, and analyzing images, videos, and music directly in the chat.</span>
+          </td>
+          <td class="col-antigravity" data-col="antigravity" data-label="Antigravity">
+            <span class="val neutral-val"><span class="mark dot">•</span><span class="val-text"> File-based</span></span>
+            <span class="detail">Can analyze or generate media files on your local drive, but relies on your OS to view them since it runs in a text terminal.</span>
+          </td>
+          <td class="col-ide" data-col="ide" data-label="IDE">
+            <span class="val yes-val"><span class="mark yes">✓</span><span class="val-text"> <span class="strong">Inline Rendering</span></span></span>
+            <span class="detail">Full multimodal support with inline image/video/audio rendering and generation directly in the editor.</span>
+          </td>
+        </tr>
+
+        <tr class="expandable" data-group="features" tabindex="0" role="button" aria-expanded="false">
+          <th><span class="chev">▸</span>Custom Agents</th>
+          <td class="col-browser" data-col="browser" data-label="Browser">
+            <span class="val yes-val"><span class="mark yes">✓</span><span class="val-text"> Gems</span></span>
+            <span class="detail">Create custom personas with specific instructions for different tasks.</span>
+          </td>
+          <td class="col-antigravity" data-col="antigravity" data-label="Antigravity">
+            <span class="val yes-val"><span class="mark yes">✓</span><span class="val-text"> Skills</span></span>
+            <span class="detail">Create custom markdown files with instructions and scripts that the agent can execute autonomously.</span>
+          </td>
+          <td class="col-ide" data-col="ide" data-label="IDE">
+            <span class="val yes-val"><span class="mark yes">✓</span><span class="val-text"> Workspace Skills</span></span>
+            <span class="detail">Deeply integrated project-scoped rules and skills that govern how the AI interacts with your specific codebase.</span>
+          </td>
+        </tr>
+
+        <tr class="expandable" data-group="features" tabindex="0" role="button" aria-expanded="false">
+          <th><span class="chev">▸</span>Integrations</th>
+          <td class="col-browser" data-col="browser" data-label="Browser">
+            <span class="val yes-val"><span class="mark yes">✓</span><span class="val-text"> Workspace Extensions</span></span>
+            <span class="detail">Native integrations with Google Drive, Docs, YouTube, and Maps.</span>
+          </td>
+          <td class="col-antigravity" data-col="antigravity" data-label="Antigravity">
+            <span class="val yes-val"><span class="mark yes">✓</span><span class="val-text"> MCP &amp; Plugins</span></span>
+            <span class="detail">Extensible via Model Context Protocol (MCP) servers and local plugins to interact with custom APIs and databases.</span>
+          </td>
+          <td class="col-ide" data-col="ide" data-label="IDE">
+            <span class="val yes-val"><span class="mark yes">✓</span><span class="val-text"> IDE Extensions &amp; MCP</span></span>
+            <span class="detail">Combines standard IDE extensions with MCP servers for deep workspace integration.</span>
+          </td>
+        </tr>
+
+        <tr class="expandable" data-group="features" tabindex="0" role="button" aria-expanded="false">
+          <th><span class="chev">▸</span>Global Instructions</th>
+          <td class="col-browser" data-col="browser" data-label="Browser">
+            <span class="val yes-val"><span class="mark yes">✓</span><span class="val-text"> For Gemini</span></span>
+            <span class="detail">Set global system instructions that apply to all new chats.</span>
+          </td>
+          <td class="col-antigravity" data-col="antigravity" data-label="Antigravity">
+            <span class="val yes-val"><span class="mark yes">✓</span><span class="val-text"> Global Rules</span></span>
+            <span class="detail">Define custom markdown rules in your configuration roots to dictate agent behavior across all tasks.</span>
+          </td>
+          <td class="col-ide" data-col="ide" data-label="IDE">
+            <span class="val yes-val"><span class="mark yes">✓</span><span class="val-text"> Global &amp; Workspace</span></span>
+            <span class="detail">Layered global rules and project-specific AGENTS.md rules for fine-grained control.</span>
+          </td>
+        </tr>
+
+        <tr class="expandable" data-group="features" tabindex="0" role="button" aria-expanded="false">
+          <th><span class="chev">▸</span>Deep Research</th>
+          <td class="col-browser" data-col="browser" data-label="Browser">
+            <span class="val yes-val"><span class="mark yes">✓</span><span class="val-text"> Cloud Web Research</span></span>
+            <span class="detail">Automated web scraping to generate detailed cloud reports.</span>
+          </td>
+          <td class="col-antigravity" data-col="antigravity" data-label="Antigravity">
+            <span class="val yes-val"><span class="mark yes">✓</span><span class="val-text"> Autonomous Subagents</span></span>
+            <span class="detail">Spawns background research agents that scour the web and your local docs to write markdown reports directly to your disk.</span>
+          </td>
+          <td class="col-ide" data-col="ide" data-label="IDE">
+            <span class="val yes-val"><span class="mark yes">✓</span><span class="val-text"> Workspace Research</span></span>
+            <span class="detail">Full research agents that cross-reference the web with your entire local codebase.</span>
+          </td>
+        </tr>
+
+        <tr class="expandable" data-group="features" tabindex="0" role="button" aria-expanded="false">
+          <th><span class="chev">▸</span>Guided Learning</th>
+          <td class="col-browser" data-col="browser" data-label="Browser">
+            <span class="val yes-val"><span class="mark yes">✓</span><span class="val-text"> Interactive Web Modules</span></span>
+            <span class="detail">Study and learn new concepts via interactive web UI.</span>
+          </td>
+          <td class="col-antigravity" data-col="antigravity" data-label="Antigravity">
+            <span class="val yes-val"><span class="mark yes">✓</span><span class="val-text"> Interactive CLI</span></span>
+            <span class="detail">Learn by doing with interactive terminal tutorials and `/grill-me` interviews.</span>
+          </td>
+          <td class="col-ide" data-col="ide" data-label="IDE">
+            <span class="val yes-val"><span class="mark yes">✓</span><span class="val-text"> Interactive IDE</span></span>
+            <span class="detail">Rich local Jupyter Notebooks and guided coding walk-throughs in your workspace.</span>
+          </td>
+        </tr>
+
+        <!-- WHAT STICKS AROUND -->
+        <tr class="expandable" data-group="sticks" tabindex="0" role="button" aria-expanded="false">
+          <th><span class="chev">▸</span>Chat History &amp; Pinning</th>
+          <td class="col-browser" data-col="browser" data-label="Browser">
+            <span class="val yes-val"><span class="mark yes">✓</span><span class="val-text"> <span class="strong">Pinned Chats</span></span></span>
+            <span class="unique-badge browser">★ Unique</span>
+            <span class="detail">Searchable chat history with the ability to pin important conversations to your sidebar.</span>
+          </td>
+          <td class="col-antigravity" data-col="antigravity" data-label="Antigravity">
+            <span class="val neutral-val"><span class="mark dot">•</span><span class="val-text"> Local Transcripts</span></span>
+            <span class="detail">Full conversation logs are saved locally in JSONL format for auditing, but project state lives in your files/Git.</span>
+          </td>
+          <td class="col-ide" data-col="ide" data-label="IDE">
+            <span class="val yes-val"><span class="mark yes">✓</span><span class="val-text"> Conversation Threads</span></span>
+            <span class="detail">Visual history of all agent threads and subagent tasks tied to your local workspace.</span>
+          </td>
+        </tr>
+
+        <tr class="expandable" data-group="sticks" tabindex="0" role="button" aria-expanded="false">
+          <th><span class="chev">▸</span>Saved Knowledge (Library)</th>
+          <td class="col-browser" data-col="browser" data-label="Browser">
+            <span class="val plain-val">Cloud Library</span>
+            <span class="detail">Save and organize important prompts, documents, and generated assets in the cloud.</span>
+          </td>
+          <td class="col-antigravity" data-col="antigravity" data-label="Antigravity">
+            <span class="val plain-val">Local Filesystem</span>
+            <span class="detail">Your entire local directory acts as the library; the agent saves persistent scripts and notes directly to your disk.</span>
+          </td>
+          <td class="col-ide" data-col="ide" data-label="IDE">
+            <span class="val plain-val">Local Filesystem</span>
+            <span class="detail">Your entire local directory acts as the library; the agent saves persistent artifacts directly to your disk.</span>
+          </td>
+        </tr>
+
+        <tr class="expandable" data-group="sticks" tabindex="0" role="button" aria-expanded="false">
+          <th><span class="chev">▸</span>Chat Management (Rename &amp; Delete)</th>
+          <td class="col-browser" data-col="browser" data-label="Browser">
+            <span class="val yes-val"><span class="mark yes">✓</span><span class="val-text"> Thread UI</span></span>
+            <span class="detail">Rename or delete chat threads directly from the sidebar menu.</span>
+          </td>
+          <td class="col-antigravity" data-col="antigravity" data-label="Antigravity">
+            <span class="val neutral-val"><span class="mark dot">•</span><span class="val-text"> File Management</span></span>
+            <span class="detail">Delete local JSONL transcript files or rename log folders manually using the filesystem.</span>
+          </td>
+          <td class="col-ide" data-col="ide" data-label="IDE">
+            <span class="val yes-val"><span class="mark yes">✓</span><span class="val-text"> Sidebar Tabs</span></span>
+            <span class="detail">Rename or delete conversation threads directly from the IDE sidebar.</span>
+          </td>
+        </tr>
+
+        <!-- SHARING & COLLABORATION -->
+        <tr class="expandable" data-group="sharing" tabindex="0" role="button" aria-expanded="false">
+          <th><span class="chev">▸</span>Sharing Output</th>
+          <td class="col-browser" data-col="browser" data-label="Browser">
+            <span class="val plain-val">Public Links</span>
+            <span class="detail">Generate and share public URLs of your conversation threads.</span>
+          </td>
+          <td class="col-antigravity" data-col="antigravity" data-label="Antigravity">
+            <span class="val plain-val">Local Files / Git</span>
+            <span class="detail">Output files are saved locally; share them directly or via Git commits.</span>
+          </td>
+          <td class="col-ide" data-col="ide" data-label="IDE">
+            <span class="val plain-val">Git &amp; Live Sessions</span>
+            <span class="detail">Share code via PRs or share a live remote IDE session with teammates.</span>
+          </td>
+        </tr>
+
+        <!-- BOTTOM LINE -->
+        <tr data-group="bottom">
+          <th>Primary job</th>
+          <td class="col-browser" data-col="browser" data-label="Browser">Conversation &amp; reasoning</td>
+          <td class="col-antigravity" data-col="antigravity" data-label="Antigravity">Autonomous multi-step tasks</td>
+          <td class="col-ide" data-col="ide" data-label="IDE">Software development</td>
+        </tr>
+        <tr data-group="bottom">
+          <th style="font-weight:700;">Best for</th>
+          <td class="col-browser" data-col="browser" data-label="Browser" style="font-weight:700; color:var(--browser);">Quick questions and drafting</td>
+          <td class="col-antigravity" data-col="antigravity" data-label="Antigravity" style="font-weight:700; color:var(--antigravity);">Autonomous background work</td>
+          <td class="col-ide" data-col="ide" data-label="IDE" style="font-weight:700; color:var(--ide);">Interactive software development</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>Reflects the Google Agent tool ecosystem as of July 2026.</p>
+  </footer>
+</div>
+
+<script>
+  let isUpdatingHash = false;
+  const selected = new Set(['browser','antigravity','ide']);
+
+  // URL Hash state persistence
+  function updateHash() {
+    if (isUpdatingHash) return;
+    
+    const activeTab = document.querySelector('.group-tab.active');
+    const tabKey = activeTab ? activeTab.dataset.group : '';
+    const searchVal = document.getElementById('searchInput').value.trim();
+    const modesArr = Array.from(selected).join(',');
+    
+    const params = new URLSearchParams();
+    if (modesArr && modesArr !== 'browser,antigravity,ide') params.set('modes', modesArr);
+    if (tabKey) params.set('tab', tabKey);
+    if (searchVal) params.set('search', searchVal);
+    
+    const newHash = params.toString();
+    history.replaceState(null, '', newHash ? '#' + newHash : window.location.pathname);
+  }
+  
+  function restoreFromHash() {
+    if (!window.location.hash) return false;
+    
+    const params = new URLSearchParams(window.location.hash.substring(1));
+    let hasRestored = false;
+    
+    if (params.has('modes')) {
+      selected.clear();
+      params.get('modes').split(',').forEach(m => {
+        if(['browser', 'antigravity', 'ide'].includes(m)) selected.add(m);
+      });
+      hasRestored = true;
+    }
+    
+    if (params.has('search')) {
+      document.getElementById('searchInput').value = decodeURIComponent(params.get('search'));
+      hasRestored = true;
+    }
+    
+    let targetTab = null;
+    if (params.has('tab')) {
+      targetTab = document.querySelector(`.group-tab[data-group="${params.get('tab')}"]`);
+      hasRestored = true;
+    }
+    
+    return { hasRestored, targetTab };
+  }
+
+  // Keyboard accessibility
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      const activeEl = document.activeElement;
+      if (activeEl && (
+          activeEl.classList.contains('card') || 
+          activeEl.classList.contains('expandable') ||
+          activeEl.classList.contains('group-tab')
+      )) {
+        e.preventDefault(); // prevent scroll on space
+        activeEl.click();
+      }
+    }
+  });
+
+  // Wizard Logic
+  const wizardPanel = document.getElementById('wizardPanel');
+  const openWizardBtn = document.getElementById('openWizardBtn');
+  const closeWizard = document.getElementById('closeWizard');
+  const step1 = document.getElementById('wizardStep1');
+  const step2 = document.getElementById('wizardStep2');
+
+  openWizardBtn.addEventListener('click', () => {
+    wizardPanel.style.display = 'flex';
+    openWizardBtn.style.display = 'none';
+    step1.classList.add('active');
+    step2.classList.remove('active');
+  });
+
+  closeWizard.addEventListener('click', () => {
+    wizardPanel.style.display = 'none';
+    openWizardBtn.style.display = 'block';
+  });
+
+  window.handleWizard = function(step, answer) {
+    if (step === 1) {
+      if (answer === 'no') {
+        applyRecommendation('browser');
+      } else {
+        step1.classList.remove('active');
+        step2.classList.add('active');
+      }
+    } else if (step === 2) {
+      if (answer === 'auto') {
+        applyRecommendation('antigravity');
+      } else {
+        applyRecommendation('ide');
+      }
+    }
+  };
+
+  function applyRecommendation(mode) {
+    selected.clear();
+    selected.add(mode);
+    applyState();
+    wizardPanel.style.display = 'none';
+    openWizardBtn.style.display = 'block';
+    
+    // Smooth highlight
+    const card = document.querySelector(`.card[data-mode="${mode}"]`);
+    if(card) {
+      card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      const origShadow = card.style.boxShadow;
+      card.style.boxShadow = `0 0 0 4px var(--${mode})`;
+      setTimeout(() => { card.style.boxShadow = origShadow; }, 1500);
+    }
+  }
+
+  // UI Selection Cards
+  const cards = document.querySelectorAll('.card');
+
+  function applyState(){
+    cards.forEach(c=>{
+      const mode = c.dataset.mode;
+      const isSelected = selected.has(mode);
+      c.classList.toggle('off', !isSelected);
+      c.setAttribute('aria-pressed', isSelected.toString());
+    });
+    document.querySelectorAll('[data-col]').forEach(el=>{
+      const mode = el.dataset.col;
+      el.classList.toggle('dim', !selected.has(mode));
+    });
+    updateHash();
+  }
+
+  cards.forEach(card=>{
+    card.addEventListener('click', ()=>{
+      const mode = card.dataset.mode;
+      if(selected.has(mode)){
+        if(selected.size > 1) selected.delete(mode);
+      } else {
+        selected.add(mode);
+      }
+      applyState();
+    });
+  });
+
+  // Table rows toggle expand
+  const rows = document.querySelectorAll('tr.expandable');
+  const allDataRows = document.querySelectorAll('tbody tr[data-group]');
+  const expandAllBtn = document.getElementById('expandAllBtn');
+  let everythingOpen = false;
+
+  rows.forEach(row=>{
+    row.addEventListener('click', ()=>{
+      const isExpanded = row.classList.toggle('expanded');
+      row.setAttribute('aria-expanded', isExpanded.toString());
+    });
+  });
+
+  // Section Tabs Navigation
+  const tabs = document.querySelectorAll('.group-tab');
+  
+  function setActiveTab(tab, skipHashUpdate = false){
+    everythingOpen = false;
+    expandAllBtn.textContent = 'Expand everything';
+    document.body.classList.remove('pin-details');
+    
+    const key = tab ? tab.dataset.group : null;
+    tabs.forEach(t => {
+      const isActive = t === tab;
+      t.classList.toggle('active', isActive);
+      t.setAttribute('aria-selected', isActive.toString());
+    });
+    
+    // Only clear search if we are manually clicking a tab (not during restore)
+    if (!skipHashUpdate) {
+      document.getElementById('searchInput').value = '';
+      document.getElementById('searchClear').style.display = 'none';
+    }
+
+    allDataRows.forEach(r=>{
+      r.classList.toggle('row-open', !!key && r.dataset.group === key);
+      r.classList.remove('expanded'); 
+      r.setAttribute('aria-expanded', 'false');
+      r.style.display = ''; 
+    });
+    
+    if (!skipHashUpdate) {
+      updateHash();
+    }
+  }
+  
+  tabs.forEach(tab=>{
+    tab.addEventListener('click', ()=>{
+      if (!tab.classList.contains('active')) {
+        setActiveTab(tab);
+      }
+    });
+  });
+
+  // Expand / Collapse Everything
+  expandAllBtn.addEventListener('click', ()=>{
+    everythingOpen = !everythingOpen;
+    
+    if (everythingOpen) {
+      tabs.forEach(t => {
+        t.classList.add('active');
+        t.setAttribute('aria-selected', 'true');
+      });
+      allDataRows.forEach(r => {
+        r.classList.add('row-open');
+        r.classList.add('expanded');
+        r.setAttribute('aria-expanded', 'true');
+        r.style.display = '';
+      });
+      document.body.classList.add('pin-details');
+      expandAllBtn.textContent = 'Collapse everything';
+    } else {
+      setActiveTab(tabs[0]);
+    }
+  });
+
+  // Search Filter
+  const searchInput = document.getElementById('searchInput');
+  const searchClear = document.getElementById('searchClear');
+
+  function runSearch(skipHashUpdate = false) {
+    const query = searchInput.value.toLowerCase().trim();
+    
+    if (query !== '') {
+      searchClear.style.display = 'flex';
+      tabs.forEach(t => {
+        t.classList.remove('active');
+        t.setAttribute('aria-selected', 'false');
+      });
+      expandAllBtn.textContent = 'Expand everything';
+      everythingOpen = false;
+      document.body.classList.remove('pin-details');
+
+      allDataRows.forEach(r => {
+        const title = r.querySelector('th').textContent.toLowerCase();
+        let cellText = '';
+        r.querySelectorAll('td').forEach(td => {
+          cellText += ' ' + td.textContent.toLowerCase();
+        });
+        
+        if (title.includes(query) || cellText.includes(query)) {
+          r.classList.add('row-open');
+          r.classList.add('expanded'); 
+          r.setAttribute('aria-expanded', 'true');
+          r.style.display = '';
+        } else {
+          r.classList.remove('row-open');
+          r.classList.remove('expanded');
+          r.setAttribute('aria-expanded', 'false');
+          r.style.display = 'none';
+        }
+      });
+    } else {
+      searchClear.style.display = 'none';
+      const activeTab = document.querySelector('.group-tab.active');
+      if (!activeTab) setActiveTab(tabs[0], skipHashUpdate);
+    }
+    
+    if (!skipHashUpdate) {
+      updateHash();
+    }
+  }
+
+  searchInput.addEventListener('input', () => runSearch(false));
+
+  searchClear.addEventListener('click', () => {
+    searchInput.value = '';
+    runSearch(false);
+  });
+
+  // Theme Toggle Button Logic
+  const themeToggleBtn = document.getElementById('theme-toggle');
+  
+  function getPreferredTheme() {
+    const savedTheme = localStorage.getItem('theme');
+    if (savedTheme) return savedTheme;
+    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+  
+  function setTheme(theme) {
+    document.documentElement.setAttribute('data-theme', theme);
+    localStorage.setItem('theme', theme);
+    // Force body's own background/text color to recompute
+    const rootStyle = getComputedStyle(document.documentElement);
+    document.body.style.backgroundColor = rootStyle.getPropertyValue('--bg').trim();
+    document.body.style.color = rootStyle.getPropertyValue('--ink').trim();
+  }
+  
+  setTheme(getPreferredTheme());
+  
+  themeToggleBtn.addEventListener('click', () => {
+    const currentTheme = document.documentElement.getAttribute('data-theme');
+    setTheme(currentTheme === 'dark' ? 'light' : 'dark');
+  });
+
+  // Initialize page state
+  isUpdatingHash = true; // Prevent initial hash overriding during setup
+  const restoreData = restoreFromHash();
+  
+  if (restoreData.hasRestored) {
+    applyState();
+    if (searchInput.value) {
+      runSearch(true);
+    } else if (restoreData.targetTab) {
+      setActiveTab(restoreData.targetTab, true);
+    } else {
+      setActiveTab(tabs[0], true);
+    }
+  } else {
+    // Default load
+    applyState();
+    setActiveTab(tabs[0], true);
+  }
+  isUpdatingHash = false;
+</script>
+</body>
+</html>
