@@ -21,18 +21,18 @@
     --line: #e7e5e4;
     --header-bg: #f5f4f0;
     
-    /* Google Colors */
+    /* Gemini AI Colors */
     --browser: #1a73e8;
     --browser-bg: #e8f0fe;
     --browser-bg-soft: #f4f8ff;
     
-    --antigravity: #1e8e3e;
-    --antigravity-bg: #e6f4ea;
-    --antigravity-bg-soft: #f1f8f3;
+    --antigravity: #4f46e5;
+    --antigravity-bg: #e0e7ff;
+    --antigravity-bg-soft: #eef2ff;
     
-    --ide: #d93025;
-    --ide-bg: #fce8e6;
-    --ide-bg-soft: #fef5f4;
+    --ide: #7c3aed;
+    --ide-bg: #ede9fe;
+    --ide-bg-soft: #f5f3ff;
 
     --yes: #1e8e3e;
     --yes-bg: #e6f4ea;
@@ -66,13 +66,13 @@
     --browser-bg: rgba(138, 180, 248, 0.15);
     --browser-bg-soft: rgba(138, 180, 248, 0.05);
     
-    --antigravity: #81c995;
-    --antigravity-bg: rgba(129, 201, 149, 0.15);
-    --antigravity-bg-soft: rgba(129, 201, 149, 0.05);
+    --antigravity: #818cf8;
+    --antigravity-bg: rgba(129, 140, 248, 0.15);
+    --antigravity-bg-soft: rgba(129, 140, 248, 0.05);
     
-    --ide: #f28b82;
-    --ide-bg: rgba(242, 139, 130, 0.15);
-    --ide-bg-soft: rgba(242, 139, 130, 0.05);
+    --ide: #a78bfa;
+    --ide-bg: rgba(167, 139, 250, 0.15);
+    --ide-bg-soft: rgba(167, 139, 250, 0.05);
 
     --yes: #81c995;
     --yes-bg: rgba(129, 201, 149, 0.15);
@@ -512,7 +512,8 @@
     background: var(--card-bg);
     border: 1px solid var(--line);
     border-radius: var(--radius-lg);
-    overflow: hidden;
+    overflow: auto;
+    max-height: 85vh;
     box-shadow: var(--shadow-md);
     margin-bottom: 32px;
   }
@@ -571,8 +572,13 @@
     font-family: var(--font-heading);
     font-size: 14.5px;
     font-weight: 700;
-    z-index: 2;
+    z-index: 20;
     border-bottom: 2px solid var(--line);
+  }
+  thead th:first-child {
+    left: 0;
+    z-index: 21;
+    border-right: 1px solid var(--line);
   }
   thead th.cap {
     color: var(--sub);
@@ -597,7 +603,12 @@
     font-weight: 600;
     color: var(--ink);
     width: 25%;
-    min-width: 120px;
+    min-width: 140px;
+    position: sticky;
+    left: 0;
+    background: var(--card-bg);
+    z-index: 19;
+    border-right: 1px solid var(--line);
   }
   tbody tr:nth-child(even) { background: rgba(0, 0, 0, 0.01); }
   [data-theme="dark"] tbody tr:nth-child(even) { background: rgba(255, 255, 255, 0.01); }
@@ -605,9 +616,7 @@
   /* Row toggling states */
   tbody tr[data-group] { display: none; }
   tbody tr[data-group].row-open { display: table-row; }
-  @media (max-width:680px){
-    tbody tr[data-group].row-open { display: block; }
-  }
+  
 
   tr.expandable { cursor: pointer; }
   tr.expandable th { position: relative; }
@@ -700,9 +709,8 @@
     margin-top: 0;
   }
   
-  tr.expanded .detail,
-  body.pin-details .detail {
-    max-height: 120px;
+  tr.expanded .detail, body.pin-details .detail {
+    max-height: 200px;
     opacity: 1;
     margin-top: 8px;
   }
@@ -717,9 +725,7 @@
   }
 
   td.dim, th.dim {
-    opacity: 0.25;
-    filter: grayscale(60%);
-    pointer-events: none;
+    display: none !important;
   }
 
   .col-browser { background: rgba(26, 115, 232, 0.01); }
@@ -737,83 +743,12 @@
   }
   footer p { margin: 4px 0; }
 
-  /* Mobile Stacked Card View */
-  @media (max-width:680px){
+  /* Mobile View */
+  @media (max-width:768px){
     .wrap { padding: 8px; }
-    thead { display: none; }
-    table, tbody, tr, td, th { display: block; width: 100%; }
-    .table-scroll { border: none; background: transparent; box-shadow: none; }
-    
-    .group-tabs {
-      background: var(--card-bg);
-      border: 1px solid var(--line);
-      border-radius: var(--radius-md);
-      margin-bottom: 16px;
-      padding: 8px;
-    }
-    
-    tbody tr[data-group] {
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: var(--radius-md);
-      margin-bottom: 12px;
-      padding: 16px;
-      box-shadow: var(--shadow);
-      transition: all 0.2s ease;
-    }
-    tbody tr[data-group].row-open { border-top: none; }
-    
-    tbody th {
-      padding: 0 0 10px 0;
-      width: auto;
-      font-size: 15px;
-      border-bottom: 1px solid var(--line);
-      margin-bottom: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-    tbody td {
-      padding: 6px 0;
-      border-top: none;
-    }
-    tbody td::before {
-      content: attr(data-label);
-      display: inline-block;
-      font-family: var(--font-heading);
-      font-size: 10.5px;
-      font-weight: 700;
-      letter-spacing: .05em;
-      text-transform: uppercase;
-      color: var(--sub);
-      margin-bottom: 2px;
-      width: 90px;
-    }
-    .col-browser, .col-antigravity, .col-ide { background: transparent !important; }
+    table { min-width: 600px; }
   }
-
-  /* Mobile Layout - Horizontally scrollable table with sticky first column */
-  @media (max-width: 768px) {
-    .table-scroll {
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-    }
-    table {
-      min-width: 650px;
-    }
-    thead th:first-child, tbody th {
-      position: sticky;
-      left: 0;
-      background: var(--card-bg);
-      z-index: 10;
-      border-right: 1px solid var(--line);
-      box-shadow: 2px 0 5px rgba(0,0,0,0.05);
-    }
-    thead th:first-child {
-      z-index: 11;
-    }
-  }
-
+  
   /* Print Styles for 'Export to PDF' */
   @media print {
     body { background: white; color: black; padding: 0; }
@@ -825,6 +760,53 @@
     .table-scroll { border: none; box-shadow: none; overflow: visible; }
     .app-header { border-bottom: 2px solid #ccc; padding-bottom: 12px; margin-bottom: 12px; }
   }
+
+  /* Category Divider */
+  tr.category-divider td {
+    background: var(--hover-bg);
+    color: var(--ink);
+    font-family: var(--font-heading);
+    font-size: 12.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 12px 16px;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+
+  /* Header Expander */
+  .ways-toggle {
+    display: flex;
+    align-items: center;
+    background: transparent;
+    border: none;
+    color: var(--sub);
+    font-size: 11px;
+    cursor: pointer;
+    padding: 4px 0;
+    margin-top: 6px;
+    font-weight: 500;
+    font-family: var(--font-sans);
+  }
+  .ways-toggle:hover { color: var(--ide); }
+  .ways-toggle-icon { margin-right: 4px; transition: transform 0.2s ease; font-size: 9px; }
+  .ways-toggle[aria-expanded="true"] .ways-toggle-icon { transform: rotate(90deg); }
+  .ways-list {
+    display: none;
+    list-style: none;
+    margin: 8px 0 0;
+    padding: 0;
+    font-size: 11.5px;
+    font-weight: 400;
+    color: var(--ink);
+    border-left: 2px solid var(--line);
+    padding-left: 8px;
+    font-family: var(--font-sans);
+  }
+  .ways-list li { margin-bottom: 6px; }
+  .ways-list li strong { color: var(--ide); }
+
 </style>
 </head>
 <body>
@@ -865,10 +847,11 @@
   </header>
 
   <!-- Interactive Wizard -->
-  <div class="wizard-panel" id="wizardPanel" style="display: none;">
+  <div class="wizard-panel" id="wizardPanel">
     <div class="wizard-header">
       <h2 class="wizard-title">✨ Find Your Mode</h2>
-      <button class="btn-close" id="closeWizard" aria-label="Close wizard">✕</button>
+      <button class="btn-close" id="closeWizard" aria-label="Close wizard" style="background:none;border:none;font-size:18px;cursor:pointer;color:var(--sub);">✕</button>
+      
     </div>
     
     <div class="wizard-step active" id="wizardStep1">
@@ -889,10 +872,7 @@
   </div>
 
   <!-- Interactive Selection Cards -->
-  <div class="wizard-toggle-wrapper">
-    <p class="cards-label">In a hurry? Pick by what you're doing</p>
-    <button class="wizard-btn" id="openWizardBtn" style="padding: 4px 10px; font-size: 11.5px; margin: 0;">✨ Help me choose</button>
-  </div>
+  
   
   <div class="cards" id="cards">
     <div class="card browser" data-mode="browser" tabindex="0" role="button" aria-pressed="true">
@@ -941,6 +921,7 @@
       <input type="text" id="searchInput" class="search-input" placeholder="Search capabilities..." autocomplete="off">
       <button id="searchClear" class="search-clear" aria-label="Clear search">✕</button>
     </div>
+    <button class="wizard-btn" id="openWizardBtn" style="padding: 8px 16px; font-size: 12px; margin: 0; margin-right: 12px;">✨ Help me choose</button>
     <button class="expand-all" id="expandAllBtn" type="button">Expand everything</button>
   </div>
 
@@ -960,11 +941,22 @@
           <th class="cap">Capability</th>
           <th class="browser" data-col="browser">Browser</th>
           <th class="antigravity" data-col="antigravity">Antigravity</th>
-          <th class="ide" data-col="ide">IDE</th>
+          <th class="ide" data-col="ide">
+            IDE
+            <button type="button" class="ways-toggle" id="ideWaysToggle" aria-expanded="false" aria-controls="ideWaysList">
+              <span class="ways-toggle-icon">▸</span> 3 ways to run IDE
+            </button>
+            <ul class="ways-list" id="ideWaysList">
+              <li><strong>Desktop App</strong> — A standalone Electron/Tauri app installed locally.</li>
+              <li><strong>VS Code Extension</strong> — Seamlessly integrates into your existing editor.</li>
+              <li><strong>Web UI</strong> — Served locally on port 8080 and accessed via your browser.</li>
+            </ul>
+          </th>
         </tr>
       </thead>
       <tbody>
-               <tr class="expandable" data-group="touch" tabindex="0" role="button" aria-expanded="false">
+               <tr class="category-divider" data-group="touch"><td colspan="4">What it can touch</td></tr>
+        <tr class="expandable" data-group="touch" tabindex="0" role="button" aria-expanded="false">
           <th><span class="chev">▸</span>Read files on your machine</th>
           <td class="col-browser" data-col="browser" data-label="Browser">
             <span class="val no-val"><span class="mark no">×</span><span class="val-text"> No</span></span>
@@ -1030,6 +1022,7 @@
         </tr>
 
         <!-- HOW IT WORKS OVER TIME -->
+        <tr class="category-divider" data-group="time"><td colspan="4">How it works over time</td></tr>
         <tr class="expandable" data-group="time" tabindex="0" role="button" aria-expanded="false">
           <th><span class="chev">▸</span>Execution model</th>
           <td class="col-browser" data-col="browser" data-label="Browser">
@@ -1130,6 +1123,7 @@
         </tr>
 
         <!-- FEATURES & CUSTOMIZATION -->
+        <tr class="category-divider" data-group="features"><td colspan="4">Features & Customization</td></tr>
         <tr class="expandable" data-group="features" tabindex="0" role="button" aria-expanded="false">
           <th><span class="chev">▸</span>Rich Media Generation</th>
           <td class="col-browser" data-col="browser" data-label="Browser">
@@ -1227,6 +1221,7 @@
         </tr>
 
         <!-- WHAT STICKS AROUND -->
+        <tr class="category-divider" data-group="sticks"><td colspan="4">What sticks around</td></tr>
         <tr class="expandable" data-group="sticks" tabindex="0" role="button" aria-expanded="false">
           <th><span class="chev">▸</span>Chat History &amp; Pinning</th>
           <td class="col-browser" data-col="browser" data-label="Browser">
@@ -1277,6 +1272,7 @@
         </tr>
 
         <!-- SHARING & COLLABORATION -->
+        <tr class="category-divider" data-group="sharing"><td colspan="4">Sharing & Collaboration</td></tr>
         <tr class="expandable" data-group="sharing" tabindex="0" role="button" aria-expanded="false">
           <th><span class="chev">▸</span>Sharing Output</th>
           <td class="col-browser" data-col="browser" data-label="Browser">
@@ -1321,17 +1317,18 @@
   const selected = new Set(['browser','antigravity','ide']);
 
   // URL Hash state persistence
+  const ALL_GROUPS = ['touch', 'time', 'features', 'sticks', 'sharing', 'bottom'];
+  
   function updateHash() {
     if (isUpdatingHash) return;
     
-    const activeTab = document.querySelector('.group-tab.active');
-    const tabKey = activeTab ? activeTab.dataset.group : '';
     const searchVal = document.getElementById('searchInput').value.trim();
     const modesArr = Array.from(selected).join(',');
+    const groupsArr = Array.from(activeGroups).join(',');
     
     const params = new URLSearchParams();
     if (modesArr && modesArr !== 'browser,antigravity,ide') params.set('modes', modesArr);
-    if (tabKey) params.set('tab', tabKey);
+    if (groupsArr && groupsArr !== 'touch') params.set('groups', groupsArr);
     if (searchVal) params.set('search', searchVal);
     
     const newHash = params.toString();
@@ -1357,13 +1354,16 @@
       hasRestored = true;
     }
     
-    let targetTab = null;
-    if (params.has('tab')) {
-      targetTab = document.querySelector(`.group-tab[data-group="${params.get('tab')}"]`);
-      hasRestored = true;
+    let restoredGroups = null;
+    if (params.has('groups')) {
+      const found = params.get('groups').split(',').filter(g => ALL_GROUPS.includes(g));
+      if (found.length) {
+        restoredGroups = found;
+        hasRestored = true;
+      }
     }
     
-    return { hasRestored, targetTab };
+    return { hasRestored, restoredGroups };
   }
 
   // Keyboard accessibility
@@ -1390,14 +1390,9 @@
 
   openWizardBtn.addEventListener('click', () => {
     wizardPanel.style.display = 'flex';
-    openWizardBtn.style.display = 'none';
-    step1.classList.add('active');
-    step2.classList.remove('active');
   });
-
   closeWizard.addEventListener('click', () => {
     wizardPanel.style.display = 'none';
-    openWizardBtn.style.display = 'block';
   });
 
   window.handleWizard = function(step, answer) {
@@ -1422,7 +1417,7 @@
     selected.add(mode);
     applyState();
     wizardPanel.style.display = 'none';
-    openWizardBtn.style.display = 'block';
+    
     
     // Smooth highlight
     const card = document.querySelector(`.card[data-mode="${mode}"]`);
@@ -1478,42 +1473,54 @@
 
   // Section Tabs Navigation
   const tabs = document.querySelectorAll('.group-tab');
-  
-  function setActiveTab(tab, skipHashUpdate = false){
-    everythingOpen = false;
-    expandAllBtn.textContent = 'Expand everything';
-    document.body.classList.remove('pin-details');
+  const activeGroups = new Set(['touch']);
+
+  function updateTabsState(skipHashUpdate = false) {
+    if (activeGroups.size === 0) {
+      activeGroups.add('touch');
+    }
     
-    const key = tab ? tab.dataset.group : null;
     tabs.forEach(t => {
-      const isActive = t === tab;
+      const isActive = activeGroups.has(t.dataset.group);
       t.classList.toggle('active', isActive);
-      t.setAttribute('aria-selected', isActive.toString());
+      t.setAttribute('aria-pressed', isActive.toString());
     });
     
-    // Only clear search if we are manually clicking a tab (not during restore)
     if (!skipHashUpdate) {
       document.getElementById('searchInput').value = '';
       document.getElementById('searchClear').style.display = 'none';
     }
 
-    allDataRows.forEach(r=>{
-      r.classList.toggle('row-open', !!key && r.dataset.group === key);
+    allDataRows.forEach(r => {
+      r.classList.toggle('row-open', activeGroups.has(r.dataset.group));
       r.classList.remove('expanded'); 
       r.setAttribute('aria-expanded', 'false');
       r.style.display = ''; 
     });
     
+    document.querySelectorAll('tr.category-divider').forEach(r => {
+      r.style.display = activeGroups.has(r.dataset.group) ? '' : 'none';
+    });
+
     if (!skipHashUpdate) {
       updateHash();
     }
   }
-  
-  tabs.forEach(tab=>{
-    tab.addEventListener('click', ()=>{
-      if (!tab.classList.contains('active')) {
-        setActiveTab(tab);
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      const group = tab.dataset.group;
+      if (activeGroups.has(group)) {
+        if (activeGroups.size > 1) {
+          activeGroups.delete(group);
+        }
+      } else {
+        activeGroups.add(group);
       }
+      everythingOpen = false;
+      document.body.classList.remove('pin-details');
+      expandAllBtn.textContent = 'Expand everything';
+      updateTabsState();
     });
   });
 
